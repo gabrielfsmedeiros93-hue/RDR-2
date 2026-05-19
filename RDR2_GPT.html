@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO -->
+  <meta
+    name="description"
+    content="Landing Page temática de Red Dead Redemption 2 desenvolvida com Bootstrap para estudos de Front-End."
+  />
+  <meta
+    name="keywords"
+    content="Red Dead Redemption 2, RDR2, Bootstrap, Front-End, Landing Page, Arthur Morgan"
+  />
+  <meta name="author" content="Gabriel Medeiros" />
+
+  <title>Red Dead Redemption II</title>
+
+  <!-- Bootstrap -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Roboto:wght@300;400;500;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+
+    *{
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html{
+      scroll-behavior: smooth;
+    }
+
+    body{
+      font-family: 'Roboto', sans-serif;
+      background:
+      linear-gradient(rgba(0,0,0,0.80), rgba(0,0,0,0.92)),
+      url("_Fundo do Site.jpg");
+
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: #f5f5f5;
+    }
+
+    /* HEADER */
+
+    .navbar{
+      background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid #9b111e;
+    }
+
+    .navbar-brand{
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: 1.6rem;
+      color: #fff !important;
+      letter-spacing: 2px;
+    }
+
+    .nav-link{
+      color: #ddd !important;
+      transition: 0.3s;
+      font-weight: 500;
+    }
+
+    .nav-link:hover{
+      color: #ff3c3c !important;
+    }
+
+    /* HERO */
+
+    .hero{
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 20px;
+    }
+
+    .hero-content{
+      max-width: 900px;
+    }
+
+    .hero img{
+      width: 100%;
+      max-width: 650px;
+      margin-bottom: 30px;
+      filter: drop-shadow(0px 0px 20px rgba(255,0,0,0.5));
+    }
+
+    .hero h1{
+      font-family: 'Cinzel', serif;
+      font-size: 4rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: #fff;
+      text-shadow: 2px 2px 15px rgba(255,0,0,0.6);
+    }
+
+    .hero p{
+      font-size: 1.2rem;
+      color: #ddd;
+      line-height: 1.8;
+    }
+
+    /* SECTION TITLE */
+
+    .section-title{
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-title h2{
+      font-family: 'Cinzel', serif;
+      font-size: 3rem;
+      color: #fff;
+      position: relative;
+      display: inline-block;
+      padding-bottom: 10px;
+    }
+
+    .section-title h2::after{
+      content: "";
+      width: 70%;
+      height: 3px;
+      background: #d62828;
+      position: absolute;
+      left: 15%;
+      bottom: 0;
+    }
+
+    /* CARDS */
+
+    .custom-card{
+      background: rgba(15,15,15,0.92);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 15px;
+      overflow: hidden;
+      transition: 0.4s;
+      height: 100%;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    }
+
+    .custom-card:hover{
+      transform: translateY(-10px);
+      border-color: #d62828;
+      box-shadow: 0 15px 35px rgba(214,40,40,0.4);
+    }
+
+    .custom-card img{
+      width: 100%;
+      height: 420px;
+      object-fit: cover;
+    }
+
+    .card-body{
+      padding: 25px;
+    }
+
+    .card-title{
+      font-family: 'Cinzel', serif;
+      color: #fff;
+      font-size: 1.7rem;
+      margin-bottom: 15px;
+    }
+
+    .card-text{
+      color: #d6d6d6;
+      line-height: 1.7;
+      font-size: 1rem;
+    }
+
+    /* FOOTER */
+
+    footer{
+      background: #000;
+      text-align: center;
+      padding: 30px;
+      margin-top: 80px;
+      border-top: 2px solid #9b111e;
+    }
+
+    footer p{
+      margin: 0;
+      color: #aaa;
+      letter-spacing: 1px;
+    }
+
+    /* RESPONSIVO */
+
+    @media(max-width: 768px){
+
+      .hero h1{
+        font-size: 2.5rem;
+      }
+
+      .hero p{
+        font-size: 1rem;
+      }
+
+      .section-title h2{
+        font-size: 2.2rem;
+      }
+
+      .custom-card img{
+        height: 350px;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+
+  <header>
+    <nav class="navbar navbar-expand-lg fixed-top">
+      <div class="container">
+
+        <a class="navbar-brand" href="#">
+          RED DEAD II
+        </a>
+
+        <button
+          class="navbar-toggler bg-light"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#menu"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav ms-auto">
+
+            <li class="nav-item">
+              <a class="nav-link" href="#personagens">
+                Personagens
+              </a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="#acampamentos">
+                Acampamentos
+              </a>
+            </li>
+
+          </ul>
+        </div>
+
+      </div>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="hero-content">
+
+      <img
+        src="_Logo.jpg"
+        alt="Logo do jogo Red Dead Redemption 2"
+      >
+
+      <h1>Red Dead Redemption II</h1>
+
+      <p>
+        Uma jornada épica sobre honra, lealdade, sobrevivência e redenção
+        no fim da era do Velho Oeste Americano.
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- PERSONAGENS -->
+
+  <section id="personagens" class="container py-5">
+
+    <div class="section-title">
+      <h2>Personagens</h2>
+    </div>
+
+    <div class="row g-4">
+
+      <!-- Arthur -->
+
+      <div class="col-lg-4 col-md-6">
+        <div class="custom-card">
+
+          <img
+            src="Personagen_Arthur Morgan.jpg"
+            alt="Arthur Morgan segurando uma arma em Red Dead Redemption 2"
+          >
+
+          <div class="card-body">
+
+            <h3 class="card-title">
+              Arthur Morgan
+            </h3>
+
+            <p class="card-text">
+              O protagonista do jogo. É o executor mais leal de Dutch e atua
+              como a espinha dorsal da gangue. Apesar de ser um assassino frio,
+              possui um forte código de honra e passa por um intenso processo
+              de reflexão sobre suas escolhas e o futuro daqueles que ama.
+            </p>
+
+          </div>
+
+        </div>
+      </div>
+
+      <!-- John -->
+
+      <div class="col-lg-4 col-md-6">
+        <div class="custom-card">
+
+          <img
+            src="Personagen_Jonh Marston.jpg"
+            alt="John Marston em arte oficial de Red Dead Redemption"
+          >
+
+          <div class="card-body">
+
+            <h3 class="card-title">
+              John Marston
+            </h3>
+
+            <p class="card-text">
+              O protagonista do primeiro jogo. Em RDR2, ele ainda é um membro
+              jovem e impulsivo da gangue, e o jogador acompanha sua
+              transformação ao longo dos anos para se tornar o homem de família
+              que busca redenção.
+            </p>
+
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Charles -->
+
+      <div class="col-lg-4 col-md-6">
+        <div class="custom-card">
+
+          <img
+            src="Personagen_Charles Smith.jpg"
+            alt="Charles Smith em Red Dead Redemption 2"
+          >
+
+          <div class="card-body">
+
+            <h3 class="card-title">
+              Charles Smith
+            </h3>
+
+            <p class="card-text">
+              Um caçador e rastreador de poucas palavras. É uma das pessoas
+              com maior senso moral na gangue, sempre agindo com compaixão e
+              lealdade genuína para com Arthur e John.
+            </p>
+
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Sadie -->
+
+      <div class="col-lg-4 col-md-6">
+        <div class="custom-card">
+
+          <img
+            src="Personagen_Sadie Adeler.jpg"
+            alt="Sadie Adler segurando dois revólveres"
+          >
+
+          <div class="card-body">
+
+            <h3 class="card-title">
+              Sadie Adler
+            </h3>
+
+            <p class="card-text">
+              Uma viúva que perde tudo e é resgatada pela gangue.
+              Ela evolui de uma mulher em luto para uma das pistoleiras
+              e sobreviventes mais ferozes e leais do grupo.
+            </p>
+
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Dutch -->
+
+      <div class="col-lg-4 col-md-6">
+        <div class="custom-card">
+
+          <img
+            src="Personagen_Dutch van der Linde.jpg"
+            alt="Dutch Van der Linde segurando uma faca"
+          >
+
+          <div class="card-body">
+
+            <h3 class="card-title">
+              Dutch Van der Linde
+            </h3>
+
+            <p class="card-text">
+              O líder carismático e enigmático da gangue. Ele prega ideais
+              de liberdade, anarquia e união contra um sistema impiedoso.
+              Porém, conforme o mundo moderno avança, sua sanidade e moralidade
+              começam a se deteriorar.
+            </p>
+
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Micah -->
+
+      <div class="col-lg-4 col-md-6">
+        <div class="custom-card">
+
+          <img
+            src="Personagen_Miach bell.jpg"
+            alt="Micah Bell segurando dois revólveres"
+          >
+
+          <div class="card-body">
+
+            <h3 class="card-title">
+              Micah Bell
+            </h3>
+
+            <p class="card-text">
+              O antagonista interno da gangue. Um pistoleiro manipulador,
+              cruel e egoísta cujas ações trazem consequências devastadoras
+              e dividem o grupo.
+            </p>
+
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ACAMPAMENTOS -->
+
+  <section id="acampamentos" class="container py-5">
+
+    <div class="section-title">
+      <h2>Acampamentos</h2>
+    </div>
+
+    <div class="row g-4">
+
+      <!-- Colter -->
+
+      <div class="col-lg-4 col-md-6">
+        <div class="custom-card">
+
+          <img
+            src="Camping_01_Colter.jpg"
+            alt="Cabana coberta de neve no acampamento Colter"
+          >
+
+          <div class="card-body">
+
+            <h3 class="card-title">
+              Capítulo 01 - Colter
+            </h3>
+
+            <p class="card-text">
+              Um acampamento temporário em uma área montanhosa e congelada.
+              A gangue se refugia lá após um assalto fracassado em Blackwater.
+            </p>
+
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Horseshoe -->
+
+      <div class="col-lg-4 col-md-6">
+        <div class="custom-card">
+
+          <img
+            src="Camping-02_Horseshoe.jpg"
+            alt="Acampamento Horseshoe Overlook próximo a Valentine"
+          >
+
+          <div class="card-body">
+
+            <h3 class="card-title">
+              Capítulo 02 - Horseshoe Overlook
+            </h3>
+
+            <p class="card-text">
+              O primeiro acampamento de mundo aberto. Fica em um penhasco
+              com vista para o vale, perto da cidade de Valentine.
+              É um momento de relativa paz e otimismo.
+            </p>
+
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Clemens -->
+
+      <div class="col-lg-4 col-md-6">
+        <div class="custom-card">
+
+          <img
+            src="Camping_03_Clemens.jpg"
+            alt="Acampamento Clemens Point às margens do lago"
+          >
+
+          <div class="card-body">
+
+            <h3 class="card-title">
+              Capítulo 03 - Clemens Point
+            </h3>
+
+            <p class="card-text">
+              Localizado às margens do lago Flat Iron, próximo à cidade
+              de Rhodes. A gangue tenta se infiltrar na disputa entre
+              as famílias Braithwaite e Gray.
+            </p>
+
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Shady Belle -->
+
+      <div class="col-lg-4 col-md-6">
+        <div class="custom-card">
+
+          <img
+            src="camping_04_Shale.jpg"
+            alt="Mansão abandonada de Shady Belle"
+          >
+
+          <div class="card-body">
+
+            <h3 class="card-title">
+              Capítulo 04 - Shady Belle
+            </h3>
+
+            <p class="card-text">
+              Uma mansão antiga e abandonada próxima a Saint Denis.
+              A gangue entra de cabeça no mundo urbano e luxuoso,
+              mas as coisas começam a dar errado.
+            </p>
+
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Guarma -->
+
+      <div class="col-lg-4 col-md-6">
+        <div class="custom-card">
+
+          <img
+            src="Camping-05_Guarma.jpg"
+            alt="Gangue em Guarma durante os acontecimentos do capítulo 5"
+          >
+
+          <div class="card-body">
+
+            <h3 class="card-title">
+              Capítulo 05 - Guarma
+            </h3>
+
+            <p class="card-text">
+              Após um assalto a banco que dá errado, Arthur e parte da gangue
+              naufragam em uma ilha tropical caribenha dominada por plantações
+              de açúcar e conflitos políticos locais.
+            </p>
+
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Beaver Hollow -->
+
+      <div class="col-lg-4 col-md-6">
+        <div class="custom-card">
+
+          <img
+            src="Camping-06_Beaver.jpg"
+            alt="Acampamento Beaver Hollow à noite"
+          >
+
+          <div class="card-body">
+
+            <h3 class="card-title">
+              Capítulo 06 - Beaver Hollow
+            </h3>
+
+            <p class="card-text">
+              Um esconderijo primitivo e temporário em um pântano escuro
+              e isolado, servindo apenas como ponto de reagrupamento
+              após a volta de Guarma.
+            </p>
+
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+    <p>by Gabriel Medeiros</p>
+  </footer>
+
+  <!-- Bootstrap JS -->
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
